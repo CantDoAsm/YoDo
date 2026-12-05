@@ -1,5 +1,4 @@
 [ ]: Welcome To YoDo
-[ ]: Press Enter To Toggle A Task!
-[X]: Press N To Add A New Task
-[ ]: helo bro
-[X]:  these are entires in a doto app
+[X]: Press Enter To Toggle A Task!
+[ ]: Press N To Add A New Task. X to delete the last one
+[ ]: Q to exit

@@ -1,4 +1,6 @@
-use super::*;
+use crate::storage::{load_todos, save_todos};
+use crate::todo::{TodoItem, item_from_str};
+use crate::ui::{BANNER, centered_x, input_row, item_capacity, item_limit};
 
 #[test]
 fn parses_done_item() {
@@ -25,15 +27,27 @@ fn rejects_malformed_item() {
 }
 
 #[test]
-fn item_capacity_reserves_banner_and_prompt_rows() {
-    assert_eq!(item_capacity(24), 19);
+fn item_capacity_reserves_banner_and_footer_rows() {
+    assert_eq!(item_capacity(24), 16);
     assert_eq!(item_capacity(5), 0);
 }
 
 #[test]
-fn item_limit_reserves_two_terminal_rows() {
-    assert_eq!(item_limit(24), 22);
+fn item_limit_reserves_banner_and_footer_rows() {
+    assert_eq!(item_limit(24), 16);
     assert_eq!(item_limit(1), 0);
+}
+
+#[test]
+fn new_task_prompt_uses_first_reserved_row_above_footer() {
+    assert_eq!(input_row(24), 20);
+    assert_eq!(BANNER.len() + item_capacity(24), input_row(24) as usize);
+}
+
+#[test]
+fn centers_text_and_clamps_wide_text_to_left_edge() {
+    assert_eq!(centered_x(80, "1234"), 38);
+    assert_eq!(centered_x(5, "123456"), 0);
 }
 
 #[test]
